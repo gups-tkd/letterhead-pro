@@ -1,0 +1,25 @@
+{
+  "name": "विद्यालय लेटर पैड एवं आमंत्रण पत्र निर्माता Pro",
+  "short_name": "लेटर पैड Pro",
+  "description": "ऑनलाइन एवं ऑफलाइन विद्यालय लेटर पैड, प्रमाण-पत्र, आदेश और आमंत्रण पत्र निर्माता (Excel बैच एवं PNG डाउनलोड सहित)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F2B5B",
+  "theme_color": "#0F2B5B",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

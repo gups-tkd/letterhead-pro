@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना — लेटर पैड एवं आमंत्रण पत्र निर्माता Pro</title>
+  <meta name="theme-color" content="#0F2B5B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <!-- Open-Source Libraries (MIT/Apache-2.0): Excel (.xlsx) & PNG Export -->
@@ -797,6 +804,7 @@
       <span class="badge badge-green">Excel बैच + PNG</span>
     </div>
     <div class="topbar-actions">
+      <button class="btn btn-success btn-sm" id="installPwaBtn" onclick="installPWA()" style="display:none;">📲 ऐप इंस्टॉल करें</button>
       <button class="btn btn-outline btn-sm" onclick="toggleDarkUI()" id="uiThemeBtn">डार्क मोड</button>
       <button class="btn btn-success btn-sm" onclick="saveProfile()">विद्यालय डेटा सेव</button>
       <button class="btn btn-outline btn-sm" onclick="exportBackup()">बैकअप (JSON)</button>
@@ -2200,6 +2208,42 @@
       }
       applyTemplate();
     })();
+
+    /* ================= PWA OFFLINE APP REGISTRATION ================= */
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) {
+        showToast('ब्राउज़र मेन्यू (⋮) में जाकर "Add to Home Screen" पर क्लिक करें।');
+        return;
+      }
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        showToast('ऐप सफलतापूर्वक इंस्टॉल हो गया!');
+        const btn = document.getElementById('installPwaBtn');
+        if (btn) btn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+
+    window.addEventListener('appinstalled', () => {
+      const btn = document.getElementById('installPwaBtn');
+      if (btn) btn.style.display = 'none';
+      showToast('ऑफ़लाइन ऐप इंस्टॉल हो गया है!');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
