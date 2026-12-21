@@ -768,6 +768,64 @@ body.dark-ui #pane-doc .batch-bar {
       border-radius: 0;
       padding: 2px 12px;
     }
+#pane-doc .dispatch-block {
+      margin: 2px 0 12px;
+      font-size: var(--paper-size);
+      line-height: 1.65;
+      color: #111827;
+      text-align: left;
+    }
+#pane-doc .dispatch-head {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+#pane-doc .dispatch-to {
+      margin-left: 36px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+#pane-doc .dispatch-to div {
+      margin-bottom: 2px;
+    }
+#pane-doc .dispatch-meta {
+      margin: 8px 0 10px;
+    }
+#pane-doc .dispatch-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+#pane-doc .dispatch-meta-lbl {
+      font-weight: 800;
+      min-width: 82px;
+      flex-shrink: 0;
+      color: var(--paper-theme);
+    }
+#pane-doc .dispatch-meta-val {
+      flex: 1;
+      font-weight: 600;
+      word-break: break-word;
+    }
+#pane-doc .dispatch-meta-row.is-subject .dispatch-meta-val {
+      font-weight: 800;
+      color: #111827;
+    }
+#pane-doc .dispatch-salutation {
+      font-weight: 700;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
+#pane-doc .sign-closing {
+      font-weight: 800;
+      font-size: calc(var(--paper-size) - 0.5px);
+      color: #111827;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+#pane-doc .sign-closing.has-sign-img {
+      margin-bottom: 4px;
+    }
 #pane-doc .paper-body {
       flex: 1;
       font-size: var(--paper-size);
@@ -2124,11 +2182,11 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
         </div>
         <div class="field">
           <label for="schoolInput">विद्यालय / कार्यालय का नाम:</label>
-          <input type="text" id="schoolInput" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना" oninput="onSchoolNameChange()">
+          <input type="text" id="schoolInput" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी" oninput="onSchoolNameChange()">
         </div>
         <div class="field">
           <label for="subInput">पता व पिन कोड:</label>
-          <input type="text" id="subInput" value="ब्लॉक-पीपाड़ शहर, जिला-जोधपुर (राज.) पिन-342601" oninput="updatePreview()">
+          <input type="text" id="subInput" value="ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601" oninput="updatePreview()">
         </div>
         <div class="field-row-3">
           <div class="field">
@@ -2175,6 +2233,48 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
           <div class="field">
             <label for="dateInput">दिनांक:</label>
             <input type="text" id="dateInput" value="................" oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C. Dispatch / Forwarded Letter Format Fields (प्रेषित पत्र प्रारूप) -->
+      <div class="section-box" id="dispatchFields">
+        <div class="section-title">पत्र प्रेषित प्रारूप (प्रेषित, विषय, भवदीय)</div>
+        <div class="field">
+          <label class="checkbox-inline" style="margin-top:0;">
+            <input type="checkbox" id="enableDispatchCheck" onchange="onDispatchToggle()"> प्रेषित पत्र प्रारूप दिखाएं (कार्यग्रहण सूचना / अग्रेषण पत्र)
+          </label>
+        </div>
+        <div id="dispatchFieldsWrap" style="display:none; margin-top:8px;">
+          <div class="field">
+            <label for="dispToInput">प्रेषित — श्रीमान्:</label>
+            <input type="text" id="dispToInput" value=".............................." placeholder="जैसे: मुख्य ब्लॉक शिक्षा अधिकारी महोदय" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="dispPostingInput">पदस्थापन:</label>
+            <input type="text" id="dispPostingInput" value=".............................." placeholder="जैसे: पीपाड़ शहर, जिला जोधपुर (राज.)" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="dispPrasangInput">प्रसंग (खाली छोड़ने पर छिपेगा):</label>
+            <input type="text" id="dispPrasangInput" value=".............................." placeholder="प्रसंग लिखें" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="dispSandarbhInput">सन्दर्भ (खाली छोड़ने पर छिपेगा):</label>
+            <input type="text" id="dispSandarbhInput" value=".............................." placeholder="सन्दर्भ आदेश/पत्र क्रमांक व दिनांक" oninput="updatePreview()">
+          </div>
+          <div class="field">
+            <label for="dispSubjectInput">विषय :-</label>
+            <input type="text" id="dispSubjectInput" value="" placeholder="पत्र का विषय लिखें" oninput="updatePreview()">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dispSalutationInput">संबोधन:</label>
+              <input type="text" id="dispSalutationInput" value="मान्यवर," oninput="updatePreview()">
+            </div>
+            <div class="field">
+              <label for="dispClosingInput">समापन (हस्ताक्षर ऊपर):</label>
+              <input type="text" id="dispClosingInput" value="भवदीय" oninput="updatePreview()">
+            </div>
           </div>
         </div>
       </div>
@@ -2274,7 +2374,7 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
           <div class="field-row">
             <div class="field">
               <label for="muharLine1">मुहर — पहली लाइन:</label>
-              <input type="text" id="muharLine1" value="राजकीय उच्च प्राथमिक विद्यालय," oninput="updatePreview()">
+              <input type="text" id="muharLine1" value="राजकीय उच्च प्राथमिक विद्यालय" oninput="updatePreview()">
             </div>
             <div class="field">
               <label for="muharLine2">मुहर — दूसरी लाइन:</label>
@@ -2359,6 +2459,29 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
 
           <div class="guest-bar" id="outGuestBar" style="display:none;"></div>
 
+          <div class="dispatch-block js-dispatch-block" id="outDispatchBlock" style="display:none;">
+            <div class="dispatch-head">प्रेषित,</div>
+            <div class="dispatch-to">
+              <div class="js-disp-to-row">श्रीमान् <span class="js-disp-to"></span></div>
+              <div class="js-disp-posting-row">पदस्थापन <span class="js-disp-posting"></span></div>
+            </div>
+            <div class="dispatch-meta js-disp-meta">
+              <div class="dispatch-meta-row js-disp-prasang-row">
+                <span class="dispatch-meta-lbl">प्रसंग :-</span>
+                <span class="dispatch-meta-val js-disp-prasang"></span>
+              </div>
+              <div class="dispatch-meta-row js-disp-sandarbh-row">
+                <span class="dispatch-meta-lbl">सन्दर्भ :-</span>
+                <span class="dispatch-meta-val js-disp-sandarbh"></span>
+              </div>
+              <div class="dispatch-meta-row is-subject js-disp-subject-row">
+                <span class="dispatch-meta-lbl">विषय :-</span>
+                <span class="dispatch-meta-val js-disp-subject"></span>
+              </div>
+            </div>
+            <div class="dispatch-salutation js-disp-salutation"></div>
+          </div>
+
           <div id="outBody" class="paper-body" contenteditable="true" oninput="onDirectPaperEdit()"></div>
 
           <div class="event-box" id="outEventBox" style="display:none;">
@@ -2385,6 +2508,7 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
 
               <!-- 1st Signature & Seal Block -->
               <div class="sign-block js-sign-block-1">
+                <div class="sign-closing js-sign-closing-1" id="outSignClosing" style="display:none;"></div>
                 <div class="sign-img-wrap js-sign-wrap-1" id="signImgWrap" style="display:none;">
                   <img id="outSignImg" alt="Signature">
                 </div>
@@ -2562,11 +2686,11 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
           </div>
           <div class="field">
             <label for="pSchool">विद्यालय का पूरा नाम:</label>
-            <input type="text" id="pSchool" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी" oninput="renderPoster()">
+            <input type="text" id="pSchool" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी" oninput="renderPoster()">
           </div>
           <div class="field">
             <label for="pAddr">पता / ब्लॉक / जिला:</label>
-            <input type="text" id="pAddr" value="ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601" oninput="renderPoster()">
+            <input type="text" id="pAddr" value="ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601" oninput="renderPoster()">
           </div>
           <div class="field">
             <label for="pCodes">UDISE / शालादर्पण कोड:</label>
@@ -2821,12 +2945,12 @@ body.dark-ui #pane-pid .crop-modal-hd h3 { color: #FF944D; }
           <div class="sec-title">4. विद्यालय व बैक-साइड विवरण</div>
           <div class="field">
             <label for="idSchName">विद्यालय का नाम:</label>
-            <input type="text" id="idSchName" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी" oninput="renderIdPreview()">
+            <input type="text" id="idSchName" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी" oninput="renderIdPreview()">
           </div>
           <div class="row2">
             <div class="field">
               <label for="idSchSub">पता / जिला:</label>
-              <input type="text" id="idSchSub" value="ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601" oninput="renderIdPreview()">
+              <input type="text" id="idSchSub" value="ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601" oninput="renderIdPreview()">
             </div>
             <div class="field">
               <label for="idSession">सत्र व वैधता:</label>
@@ -2976,70 +3100,80 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       letterhead: [
         {
           id: 'blank',
-          label: '1. खाली लेटर पैड (Blank Letterhead)',
+          label: '1. खाली लेटर पैड',
           heading: '',
           body: '',
           footerLeft: ''
         },
         {
           id: 'character',
-          label: '2. चरित्र प्रमाण-पत्र (Character Certificate)',
+          label: '2. चरित्र प्रमाण-पत्र',
           heading: 'चरित्र प्रमाण-पत्र',
           body: 'प्रमाणित किया जाता है कि छात्र/छात्रा {{नाम}} पुत्र/पुत्री श्री {{पिता}} एवं श्रीमती {{माता}} इस विद्यालय की कक्षा {{कक्षा}} (सत्र 2026-27) का/की नियमित विद्यार्थी रहा/रही है। विद्यालय के एस.आर. रजिस्टर क्रमांक {{एसआर}} के अनुसार इनकी जन्मतिथि {{जन्मतिथि}} है।\n\nविद्यालय अभिलेख एवं मेरी जानकारी के अनुसार अध्ययन काल में इनका आचरण एवं चरित्र उत्तम रहा है।\n\nहम इनके उज्ज्वल भविष्य की कामना करते हैं।',
           footerLeft: 'दिनांक एवं विद्यालय मुहर'
         },
         {
           id: 'bonafide',
-          label: '3. अध्ययनरत प्रमाण-पत्र (Bonafide Certificate)',
+          label: '3. अध्ययनरत प्रमाण-पत्र',
           heading: 'अध्ययनरत प्रमाण-पत्र',
           body: 'प्रमाणित किया जाता है कि छात्र/छात्रा {{नाम}} पुत्र/पुत्री श्री {{पिता}} एवं श्रीमती {{माता}} वर्तमान शैक्षणिक सत्र 2026-27 में इस विद्यालय की कक्षा {{कक्षा}} में नियमित रूप से अध्ययनरत है।\n\nविद्यालय अभिलेखानुसार इनका प्रवेशांक (S.R. No.) {{एसआर}} एवं जन्मतिथि {{जन्मतिथि}} है। यह प्रमाण-पत्र छात्रवृत्ति / बैंक / शासकीय कार्य हेतु जारी किया जाता है।',
           footerLeft: 'जाँचकर्ता कक्षाध्यापक / लिपिक'
         },
         {
           id: 'tc_forward',
-          label: '4. स्थानांतरण (TC) अग्रेषण / सत्यापन पत्र',
+          label: '4. स्थानांतरण प्रमाण-पत्र अग्रेषण / सत्यापन पत्र',
           heading: 'स्थानांतरण प्रमाण-पत्र सत्यापन',
           body: 'प्रमाणित किया जाता है कि छात्र/छात्रा {{नाम}} पुत्र/पुत्री श्री {{पिता}} ने इस विद्यालय से कक्षा {{कक्षा}} उत्तीर्ण / अध्ययन किया है। विद्यालय के एस.आर. रजिस्टर क्रमांक {{एसआर}} के अनुसार इनकी जन्मतिथि {{जन्मतिथि}} है।\n\nइन्हें स्थानांतरण प्रमाण-पत्र (TC) नियमानुसार जारी किया गया है जो विद्यालय रिकॉर्ड से पूर्णतः सत्यापित है।',
           footerLeft: 'कार्यालय मुहर एवं दिनांक'
         },
         {
           id: 'relieving',
-          label: '5. कार्यमुक्ति आदेश (Relieving Order)',
+          label: '5. कार्यमुक्ति आदेश',
           heading: 'कार्यमुक्ति आदेश',
           body: 'कार्यालय आदेश क्रमांक ___________________ दिनांक ____/____/________ की अनुपालना में श्री/श्रीमती {{नाम}}, पद {{कक्षा}} (एम्प्लॉई आईडी: {{एसआर}}) को आज दिनांक {{दिनांक}} को मध्याह्न पूर्व / मध्याह्न पश्चात इस विद्यालय से कार्यमुक्त किया जाता है।\n\nइनका कार्यकाल एवं व्यवहार संतोषप्रद रहा। इन्हें निर्देशित किया जाता है कि वे अपने नवीन पदस्थापन स्थान पर यथाशीघ्र कार्यग्रहण करें।',
           footerLeft: 'प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु:\n1. संबंधित उच्चाधिकारी महोदय।\n2. संबंधित कार्मिक एवं रक्षित पत्रावली।'
         },
         {
           id: 'joining',
-          label: '6. कार्यग्रहण प्रमाण-पत्र (Joining Certificate)',
-          heading: 'कार्यग्रहण प्रमाण-पत्र',
-          body: 'प्रमाणित किया जाता है कि श्री/श्रीमती {{नाम}}, पद {{कक्षा}} (एम्प्लॉई आईडी: {{एसआर}}) ने आदेश क्रमांक ___________________ की अनुपालना में आज दिनांक {{दिनांक}} को मध्याह्न पूर्व / मध्याह्न पश्चात इस विद्यालय में अपना कार्यभार ग्रहण कर लिया है।\n\nइनकी कार्यग्रहण सूचना उच्चाधिकारियों को प्रेषित की जा रही है।',
-          footerLeft: 'प्रतिलिपि: संबंधित बीईईओ / पीईईओ कार्यालय।'
+          label: '6. कार्यग्रहण सूचना',
+          heading: 'कार्यग्रहण सूचना',
+          isDispatch: true,
+          dispatch: {
+            to: '..............................',
+            posting: '..............................',
+            prasang: '..............................',
+            sandarbh: '..............................',
+            subject: 'श्री/श्रीमती {{नाम}}, पद {{कक्षा}} के कार्यग्रहण की सूचना बाबत।',
+            salutation: 'मान्यवर,',
+            closing: 'भवदीय'
+          },
+          body: 'उपरोक्त विषयान्तर्गत एवं सन्दर्भित आदेश के क्रम में सादर सूचित किया जाता है कि श्री/श्रीमती {{नाम}}, पद {{कक्षा}} (एम्प्लॉई आईडी: {{एसआर}}) ने आदेश क्रमांक ___________________ दिनांक ____/____/________ की अनुपालना में आज दिनांक {{दिनांक}} को मध्याह्न पूर्व / मध्याह्न पश्चात इस विद्यालय में अपना कार्यभार ग्रहण कर लिया है।\n\nअतः उक्त कार्मिक की कार्यग्रहण सूचना आवश्यक कार्यवाही एवं अभिलेख संधारण हेतु आपकी सेवा में सादर प्रेषित है।',
+          footerLeft: 'प्रतिलिपि सूचनार्थ एवं आवश्यक कार्यवाही हेतु:\n1. संबंधित उच्चाधिकारी महोदय।\n2. संबंधित कार्मिक एवं रक्षित पत्रावली।'
         },
         {
           id: 'attendance',
-          label: '7. उपस्थिति प्रमाण-पत्र (Attendance Certificate)',
+          label: '7. उपस्थिति प्रमाण-पत्र',
           heading: 'उपस्थिति प्रमाण-पत्र',
           body: 'प्रमाणित किया जाता है कि श्री/श्रीमती {{नाम}}, पद {{कक्षा}} ने इस विद्यालय / केंद्र में दिनांक ____/____/________ से दिनांक ____/____/________ तक आयोजित प्रशिक्षण / परीक्षा / विभागीय कार्य में अपनी नियमित उपस्थिति प्रदान की है।\n\nयह प्रमाण-पत्र इनके अनुरोध पर विभागीय उपयोग हेतु जारी किया जाता है।',
           footerLeft: 'केंद्राधीक्षक / संस्था प्रधान मुहर'
         },
         {
           id: 'experience',
-          label: '8. अनुभव प्रमाण-पत्र (Experience Certificate)',
+          label: '8. अनुभव प्रमाण-पत्र',
           heading: 'अनुभव प्रमाण-पत्र',
           body: 'प्रमाणित किया जाता है कि श्री/श्रीमती {{नाम}} पुत्र/पुत्री श्री {{पिता}} ने इस विद्यालय में पद {{कक्षा}} के रूप में दिनांक ____/____/________ से दिनांक ____/____/________ तक निष्ठापूर्वक शिक्षण / कार्यालयी कार्य किया है।\n\nइस अवधि में इनका कार्य व्यवहार अत्यंत सराहनीय एवं संतोषप्रद रहा। हम इनके उज्ज्वल भविष्य की कामना करते हैं।',
           footerLeft: 'दिनांक एवं कार्यालय मुहर'
         },
         {
           id: 'office_order',
-          label: '9. कार्यालय आदेश (Office Order)',
+          label: '9. कार्यालय आदेश',
           heading: 'कार्यालय आदेश',
           body: 'विद्यालय के सुचारु शैक्षणिक एवं सह-शैक्षणिक संचालन हेतु निम्नांकित कार्मिकों को तत्काल प्रभाव से नीचे अंकित दायित्व आवंटित किए जाते हैं:\n\n1. श्री/श्रीमती _______________________ — _______________________\n2. श्री/श्रीमती _______________________ — _______________________\n\nसंबंधित कार्मिक अपने दायित्वों का समयबद्ध एवं निष्ठापूर्वक निर्वहन सुनिश्चित करें।',
           footerLeft: 'प्रतिलिपि: समस्त स्टाफ सदस्य एवं आदेश पंजिका।'
         },
         {
           id: 'leave_sanction',
-          label: '10. अवकाश स्वीकृति आदेश (Leave Sanction)',
+          label: '10. अवकाश स्वीकृति आदेश',
           heading: 'अवकाश स्वीकृति आदेश',
           body: 'श्री/श्रीमती {{नाम}}, पद {{कक्षा}} के प्रार्थना-पत्र दिनांक {{दिनांक}} के क्रम में इन्हें दिनांक ____/____/________ से ____/____/________ तक कुल ______ दिवस का आकस्मिक / उपार्जित अवकाश नियमानुसार स्वीकृत किया जाता है।\n\nअवकाश अवधि में इनके शिक्षण कार्य की वैकल्पिक व्यवस्था विद्यालय स्तर पर की गई है।',
           footerLeft: 'प्रतिलिपि: संबंधित कार्मिक एवं उपस्थिति पंजिका।'
@@ -3053,7 +3187,7 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
         },
         {
           id: 'explanation',
-          label: '12. स्पष्टीकरण / सूचना पत्र (Notice)',
+          label: '12. स्पष्टीकरण / सूचना पत्र',
           heading: 'स्पष्टीकरण सूचना पत्र',
           body: 'श्री/श्रीमती {{नाम}}, पद {{कक्षा}} को सूचित किया जाता है कि दिनांक ____/____/________ को आप बिना पूर्व सूचना / अवकाश स्वीकृति के विद्यालय कार्य से अनुपस्थित पाए गए, जो राजकीय सेवा नियमों के प्रतिकूल है।\n\nअतः पत्र प्राप्ति के 03 दिवस के भीतर अपना लिखित स्पष्टीकरण अधोहस्ताक्षरकर्ता के समक्ष प्रस्तुत करें।',
           footerLeft: 'रक्षित पत्रावली हेतु प्रति।'
@@ -3142,6 +3276,7 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       document.getElementById('tabInvitation').classList.toggle('active', isInv);
       document.getElementById('letterheadFields').style.display = isInv ? 'none' : 'block';
       document.getElementById('invitationFields').style.display = isInv ? 'block' : 'none';
+      document.getElementById('dispatchFields').style.display = isInv ? 'none' : 'block';
       document.getElementById('outMetaBar').style.display = isInv ? 'none' : 'flex';
       document.getElementById('outEventBox').style.display = isInv ? 'block' : 'none';
 
@@ -3225,15 +3360,22 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
         muharDesigEl.value = targetDesig;
       }
 
-      // Auto-sync Muhar school name lines with schoolInput (so माध्यमिक / प्राथमिक stays consistent)
-      const commaIdx = schoolName.indexOf(',');
+      // Auto-sync Muhar school name lines with schoolInput (handles comma and space-separated formats cleanly)
+      const trimmedName = schoolName.trim();
+      const commaIdx = trimmedName.indexOf(',');
       if (commaIdx !== -1) {
-        const part1 = schoolName.slice(0, commaIdx + 1).trim();
-        const part2 = schoolName.slice(commaIdx + 1).trim();
+        const part1 = trimmedName.slice(0, commaIdx).trim();
+        const part2 = trimmedName.slice(commaIdx + 1).trim();
         document.getElementById('muharLine1').value = part1;
         if (part2) document.getElementById('muharLine2').value = part2;
-      } else if (schoolName.trim()) {
-        document.getElementById('muharLine1').value = schoolName.trim();
+      } else if (trimmedName) {
+        const vidIdx = trimmedName.indexOf('विद्यालय ');
+        if (vidIdx !== -1) {
+          document.getElementById('muharLine1').value = trimmedName.slice(0, vidIdx + 'विद्यालय'.length).trim();
+          document.getElementById('muharLine2').value = trimmedName.slice(vidIdx + 'विद्यालय'.length).trim();
+        } else {
+          document.getElementById('muharLine1').value = trimmedName;
+        }
       }
 
       updatePreview();
@@ -3251,6 +3393,12 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       updatePreview();
     }
 
+    function onDispatchToggle() {
+      const enabled = document.getElementById('enableDispatchCheck').checked;
+      document.getElementById('dispatchFieldsWrap').style.display = enabled ? 'block' : 'none';
+      updatePreview();
+    }
+
     function applyTemplate() {
       const id = document.getElementById('templateSelect').value;
       const tpl = TEMPLATES[currentMode].find(t => t.id === id);
@@ -3258,6 +3406,20 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       document.getElementById('headingInput').value = tpl.heading;
       document.getElementById('bodyInput').value = tpl.body;
       document.getElementById('footerLeftInput').value = tpl.footerLeft;
+
+      const isDisp = currentMode === 'letterhead' && Boolean(tpl.isDispatch);
+      document.getElementById('enableDispatchCheck').checked = isDisp;
+      document.getElementById('dispatchFieldsWrap').style.display = isDisp ? 'block' : 'none';
+      if (isDisp && tpl.dispatch) {
+        document.getElementById('dispToInput').value = tpl.dispatch.to || '';
+        document.getElementById('dispPostingInput').value = tpl.dispatch.posting || '';
+        document.getElementById('dispPrasangInput').value = tpl.dispatch.prasang || '';
+        document.getElementById('dispSandarbhInput').value = tpl.dispatch.sandarbh || '';
+        document.getElementById('dispSubjectInput').value = tpl.dispatch.subject || '';
+        document.getElementById('dispSalutationInput').value = tpl.dispatch.salutation || 'मान्यवर,';
+        document.getElementById('dispClosingInput').value = tpl.dispatch.closing || 'भवदीय';
+      }
+
       const orderTemplates = ['relieving', 'joining', 'office_order', 'leave_sanction', 'explanation'];
       if (currentMode === 'letterhead' && orderTemplates.includes(id)) {
         document.getElementById('sealModeSelect').value = '2';
@@ -3356,8 +3518,53 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
         guestBar.style.display = 'none';
       }
 
+      // Dispatch / Forwarded Letter Block (प्रेषित, श्रीमान्, पदस्थापन, प्रसंग, सन्दर्भ, विषय, मान्यवर)
+      const dispEnabled = !isInv && document.getElementById('enableDispatchCheck').checked;
+      const dispBlock = q('.js-dispatch-block');
+      if (dispEnabled) {
+        dispBlock.style.display = 'block';
+        const dTo = fillPlaceholders(document.getElementById('dispToInput').value.trim(), rowObj);
+        const dPost = fillPlaceholders(document.getElementById('dispPostingInput').value.trim(), rowObj);
+        const dPras = fillPlaceholders(document.getElementById('dispPrasangInput').value.trim(), rowObj);
+        const dSand = fillPlaceholders(document.getElementById('dispSandarbhInput').value.trim(), rowObj);
+        const dSub = fillPlaceholders(document.getElementById('dispSubjectInput').value.trim(), rowObj);
+        const dSal = fillPlaceholders(document.getElementById('dispSalutationInput').value.trim(), rowObj);
+
+        q('.js-disp-to-row').style.display = dTo ? 'block' : 'none';
+        q('.js-disp-to').innerText = dTo;
+        q('.js-disp-posting-row').style.display = dPost ? 'block' : 'none';
+        q('.js-disp-posting').innerText = dPost;
+
+        q('.js-disp-prasang-row').style.display = dPras ? 'flex' : 'none';
+        q('.js-disp-prasang').innerText = dPras;
+        q('.js-disp-sandarbh-row').style.display = dSand ? 'flex' : 'none';
+        q('.js-disp-sandarbh').innerText = dSand;
+        q('.js-disp-subject-row').style.display = dSub ? 'flex' : 'none';
+        q('.js-disp-subject').innerText = dSub;
+        q('.js-disp-meta').style.display = (dPras || dSand || dSub) ? 'block' : 'none';
+
+        q('.js-disp-salutation').style.display = dSal ? 'block' : 'none';
+        q('.js-disp-salutation').innerText = dSal;
+      } else {
+        dispBlock.style.display = 'none';
+      }
+
       // Body
       q('.paper-body').innerText = fillPlaceholders(document.getElementById('bodyInput').value, rowObj);
+
+      // Closing (भवदीय) — shown ONLY on 1st signature block when dispatch mode is active
+      const signClosingEl = q('.js-sign-closing-1');
+      if (signClosingEl) {
+        const dClose = dispEnabled ? fillPlaceholders(document.getElementById('dispClosingInput').value.trim(), rowObj) : '';
+        if (dClose) {
+          signClosingEl.style.display = 'block';
+          signClosingEl.innerText = dClose;
+          signClosingEl.classList.toggle('has-sign-img', Boolean(images.signImg));
+        } else {
+          signClosingEl.style.display = 'none';
+          signClosingEl.innerText = '';
+        }
+      }
 
       // Event Box
       const evBox = q('.event-box');
@@ -3477,6 +3684,7 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       document.getElementById('customWmWrap').style.display = wmMode === 'custom' ? 'block' : 'none';
       const sealMode = document.getElementById('sealModeSelect').value;
       document.getElementById('muharInputsWrap').style.display = sealMode !== '0' ? 'block' : 'none';
+      document.getElementById('dispatchFieldsWrap').style.display = document.getElementById('enableDispatchCheck').checked ? 'block' : 'none';
       document.getElementById('endorseMetaInputsWrap').style.display = document.getElementById('showEndorseMeta').checked ? 'grid' : 'none';
       const activeRow = batchRows.length > 0 ? batchRows[batchIndex] : null;
       renderIntoPaper(document.getElementById('paper'), activeRow);
@@ -3775,8 +3983,14 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       if (!data) return;
       if (data.showAshoka !== undefined) document.getElementById('showAshoka').checked = data.showAshoka;
       if (data.dept !== undefined) document.getElementById('deptInput').value = data.dept;
-      if (data.school !== undefined) document.getElementById('schoolInput').value = data.school;
-      if (data.sub !== undefined) document.getElementById('subInput').value = data.sub;
+      if (data.school !== undefined) {
+        const sVal = data.school === 'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना' ? 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी' : data.school;
+        document.getElementById('schoolInput').value = sVal;
+      }
+      if (data.sub !== undefined) {
+        const aVal = data.sub === 'ब्लॉक-पीपाड़ शहर, जिला-जोधपुर (राज.) पिन-342601' ? 'ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601' : data.sub;
+        document.getElementById('subInput').value = aVal;
+      }
       if (data.udise !== undefined) document.getElementById('udiseInput').value = data.udise;
       if (data.email !== undefined) document.getElementById('emailInput').value = data.email;
       if (data.mobile !== undefined) document.getElementById('mobileInput').value = data.mobile;
@@ -3790,7 +4004,7 @@ const STORAGE_KEY = 'school_doc_maker_pro_v3';
       if (data.endorseDate !== undefined) document.getElementById('endorseDateInput').value = data.endorseDate;
       if (data.autoDesig !== undefined) document.getElementById('autoDesigCheck').checked = data.autoDesig;
       if (data.muharDesig !== undefined) document.getElementById('muharDesigInput').value = data.muharDesig;
-      if (data.muharLine1 !== undefined) document.getElementById('muharLine1').value = data.muharLine1;
+      if (data.muharLine1 !== undefined) document.getElementById('muharLine1').value = data.muharLine1 === 'राजकीय उच्च प्राथमिक विद्यालय,' ? 'राजकीय उच्च प्राथमिक विद्यालय' : data.muharLine1;
       if (data.muharLine2 !== undefined) document.getElementById('muharLine2').value = data.muharLine2;
       if (data.bottomStrip !== undefined) document.getElementById('bottomStripInput').value = data.bottomStrip;
       if (data.color) document.getElementById('colorSelect').value = data.color;
@@ -5260,15 +5474,15 @@ const LS_KEY = 'school_poster_idcard_pro_v1';
         if (d.posterSchool) {
           document.getElementById('pSlogan').value = d.posterSchool.slogan || '';
           document.getElementById('pDept').value = d.posterSchool.dept || '';
-          document.getElementById('pSchool').value = d.posterSchool.school || '';
-          document.getElementById('pAddr').value = d.posterSchool.addr || '';
+          document.getElementById('pSchool').value = d.posterSchool.school === 'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी' ? 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी' : (d.posterSchool.school || '');
+          document.getElementById('pAddr').value = d.posterSchool.addr === 'ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601' ? 'ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601' : (d.posterSchool.addr || '');
           document.getElementById('pCodes').value = d.posterSchool.codes || '';
           document.getElementById('pContact').value = d.posterSchool.contact || '';
           document.getElementById('pFooterNote').value = d.posterSchool.footerNote || '';
         }
         if (d.idSchool) {
-          document.getElementById('idSchName').value = d.idSchool.name || '';
-          document.getElementById('idSchSub').value = d.idSchool.sub || '';
+          document.getElementById('idSchName').value = d.idSchool.name === 'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी' ? 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी' : (d.idSchool.name || '');
+          document.getElementById('idSchSub').value = d.idSchool.sub === 'ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601' ? 'ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601' : (d.idSchool.sub || '');
           document.getElementById('idSession').value = d.idSchool.session || '';
           document.getElementById('idValidTill').value = d.idSchool.validTill || '';
           document.getElementById('idUdise').value = d.idSchool.udise || '';
@@ -5484,8 +5698,8 @@ const LS_KEY = 'school_poster_idcard_pro_v1';
       if (d.posterSchool) {
         if (d.posterSchool.slogan !== undefined) document.getElementById('pSlogan').value = d.posterSchool.slogan;
         if (d.posterSchool.dept !== undefined) document.getElementById('pDept').value = d.posterSchool.dept;
-        if (d.posterSchool.school !== undefined) document.getElementById('pSchool').value = d.posterSchool.school;
-        if (d.posterSchool.addr !== undefined) document.getElementById('pAddr').value = d.posterSchool.addr;
+        if (d.posterSchool.school !== undefined) document.getElementById('pSchool').value = d.posterSchool.school === 'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी' ? 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी' : d.posterSchool.school;
+        if (d.posterSchool.addr !== undefined) document.getElementById('pAddr').value = d.posterSchool.addr === 'ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601' ? 'ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601' : d.posterSchool.addr;
         if (d.posterSchool.codes !== undefined) document.getElementById('pCodes').value = d.posterSchool.codes;
         if (d.posterSchool.contact !== undefined) document.getElementById('pContact').value = d.posterSchool.contact;
         if (d.posterSchool.footerNote !== undefined) document.getElementById('pFooterNote').value = d.posterSchool.footerNote;
@@ -5498,8 +5712,8 @@ const LS_KEY = 'school_poster_idcard_pro_v1';
         if (d.posterStyle.color) posterState.color = d.posterStyle.color;
       }
       if (d.idSchool) {
-        if (d.idSchool.name !== undefined) document.getElementById('idSchName').value = d.idSchool.name;
-        if (d.idSchool.sub !== undefined) document.getElementById('idSchSub').value = d.idSchool.sub;
+        if (d.idSchool.name !== undefined) document.getElementById('idSchName').value = d.idSchool.name === 'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी' ? 'राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी' : d.idSchool.name;
+        if (d.idSchool.sub !== undefined) document.getElementById('idSchSub').value = d.idSchool.sub === 'ग्राम पंचायत रावनियाना, पीपाड़ शहर, जोधपुर (राज.) पिन 342601' ? 'ग्राम पंचायत - रावनियाना, ब्लॉक - पीपाड़ शहर, जिला - जोधपुर (राज.) पिन - 342601' : d.idSchool.sub;
         if (d.idSchool.session !== undefined) document.getElementById('idSession').value = d.idSchool.session;
         if (d.idSchool.validTill !== undefined) document.getElementById('idValidTill').value = d.idSchool.validTill;
         if (d.idSchool.udise !== undefined) document.getElementById('idUdise').value = d.idSchool.udise;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'school-letterhead-pro-v3';
+const CACHE_NAME = 'school-letterhead-pro-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
